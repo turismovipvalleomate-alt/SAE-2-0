@@ -579,7 +579,7 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 
 
 # ------------------------- INICIO -------------------------
-if seccion == "🏠 Inicio":
+if section == "🏠 Inicio":
     mostrar_encabezado()
     st.subheader("Bienvenido, estudiante 👋")
     st.write("¿Qué información necesitas consultar hoy?")
@@ -606,7 +606,7 @@ if seccion == "🏠 Inicio":
 
 
 # ------------------------- ASISTENTE VIRTUAL -------------------------
-elif section == "💬 Asistente virtual":
+elif section == "💬 Asistente Virtual":
     mostrar_encabezado()
     st.subheader("💬 Asistente virtual")
     st.write("Hola, soy SAE 2.0. Estoy aquí para orientarte con información estudiantil.")
@@ -644,9 +644,9 @@ elif section == "💬 Asistente virtual":
 
 
 # ------------------------- REGISTRO -------------------------
-elif seccion == "📋 Registro de consultas":
+elif section == "📋 Registro de Consultas":
     mostrar_encabezado()
-    st.subheader("📋 Registro de consultas")
+    st.subheader("📋 Registro de Consultas")
     datos = obtener_consultas()
     if datos:
         st.dataframe(
@@ -660,7 +660,7 @@ elif seccion == "📋 Registro de consultas":
 
 
 # ------------------------- ACERCA DEL PROYECTO -------------------------
-elif seccion == "ℹ️ Acerca del proyecto":
+elif section == "ℹ️ Acerca del proyecto":
     mostrar_encabezado()
     st.subheader("Asistente virtual de información y atención al estudiante")
     st.write("""
