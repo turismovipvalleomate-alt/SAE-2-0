@@ -91,7 +91,61 @@ def responder(pregunta):
 
 # DISEÑO VISUAL
 st.markdown("""
-<style>
+<style>/* MEJORA DE LEGIBILIDAD EN PC Y CELULAR */
+.stApp {
+    color: #172033 !important;
+}
+
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li,
+.stMarkdown {
+    color: #172033;
+}
+
+.stButton > button {
+    background-color: #ffffff !important;
+    color: #172033 !important;
+    border: 2px solid #cbd5e1 !important;
+    font-weight: 700 !important;
+}
+
+.stButton > button p {
+    color: #172033 !important;
+    font-weight: 700 !important;
+}
+
+.stTextInput input,
+.stChatInput textarea {
+    color: #172033 !important;
+    background-color: #ffffff !important;
+}
+
+.stSidebar,
+.stSidebar p,
+.stSidebar span,
+.stSidebar label {
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .stApp {
+        font-size: 17px !important;
+    }
+
+    .stApp p,
+    .stApp label,
+    .stMarkdown {
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+    }
+
+    .stButton > button {
+        min-height: 48px !important;
+        font-size: 16px !important;
+    }
+}
 .stApp {
     background: linear-gradient(135deg, #eef4ff, #ffffff);
 }
