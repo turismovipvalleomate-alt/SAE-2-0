@@ -182,7 +182,19 @@ st.markdown("""
 .main-title p {
     color: #FFFFFF !important;
 }
+/* TEXTO VISIBLE EN EL CAMPO DE CONSULTA */
+.stTextInput input,
+.stChatInput textarea {
+    color: #FFFFFF !important;
+    background-color: #172B43 !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
 
+.stTextInput input::placeholder,
+.stChatInput textarea::placeholder {
+    color: #DCE6F1 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
