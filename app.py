@@ -617,8 +617,6 @@ if section == "🏠 Inicio":
                     args=(consulta,)
                 )
 
-        )
-
     st.write("")
     st.success("Selecciona «Asistente virtual» en el menú para realizar una consulta.")
 
