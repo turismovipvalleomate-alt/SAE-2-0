@@ -2,14 +2,19 @@ import streamlit as st
 import sqlite3
 from datetime import datetime
 
-# CONFIGURACIÓN
+# =========================================================
+# SAE 2.0 | Asistente virtual de información y atención
+# Prototipo académico demostrativo
+# =========================================================
+
 st.set_page_config(
-    page_title="Asistente Virtual UTP",
+    page_title="SAE 2.0 | Asistente Virtual UTP",
     page_icon="🎓",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-# BASE DE DATOS
+# ------------------------- BASE DE DATOS -------------------------
 def guardar_consulta(pregunta, respuesta):
     conexion = sqlite3.connect("asistente_utp.db")
     cursor = conexion.cursor()
@@ -28,6 +33,7 @@ def guardar_consulta(pregunta, respuesta):
     conexion.commit()
     conexion.close()
 
+
 def obtener_consultas():
     conexion = sqlite3.connect("asistente_utp.db")
     cursor = conexion.cursor()
@@ -45,172 +51,431 @@ def obtener_consultas():
     conexion.close()
     return datos
 
-# RESPUESTAS DEL ASISTENTE
+
+# ------------------------- RESPUESTAS -------------------------
 def responder(pregunta):
     texto = pregunta.lower()
 
     if any(p in texto for p in ["matrícula", "matricula", "matricular"]):
-        return ("📚 **MATRÍCULA**\n\n"
-                "Para realizar tu matrícula, revisa el calendario académico, "
-                "tus cursos disponibles y las indicaciones del portal oficial "
-                "de UTP. Verifica que no tengas pagos o requisitos pendientes.")
+        return (
+            "📚 **MATRÍCULA**\n\n"
+            "Para realizar tu matrícula, revisa el calendario académico, "
+            "tus cursos disponibles y las indicaciones del portal oficial "
+            "de UTP. Verifica que no tengas pagos o requisitos pendientes."
+        )
 
     elif any(p in texto for p in ["nota", "notas", "calificación", "calificacion"]):
-        return ("📝 **CONSULTA DE NOTAS**\n\n"
-                "Puedes revisar tus calificaciones mediante el portal "
-                "oficial del estudiante. Ingresa con tu cuenta institucional "
-                "y consulta el curso y periodo académico correspondiente.")
+        return (
+            "📝 **CONSULTA DE NOTAS**\n\n"
+            "Puedes revisar tus calificaciones mediante el portal "
+            "oficial del estudiante. Ingresa con tu cuenta institucional "
+            "y consulta el curso y periodo académico correspondiente."
+        )
 
     elif any(p in texto for p in ["horario", "clases"]):
-        return ("🕒 **HORARIOS**\n\n"
-                "Consulta tu horario en el portal del estudiante. "
-                "Allí podrás verificar los cursos, horarios y modalidades "
-                "que tengas asignados.")
+        return (
+            "🕒 **HORARIOS**\n\n"
+            "Consulta tu horario en el portal del estudiante. "
+            "Allí podrás verificar los cursos, horarios y modalidades "
+            "que tengas asignados."
+        )
 
     elif any(p in texto for p in ["traslado", "cambio de carrera"]):
-        return ("🔄 **TRASLADO DE CARRERA**\n\n"
-                "Para solicitar un traslado, consulta los requisitos "
-                "y procedimientos vigentes con el área de atención "
-                "al estudiante de UTP.")
+        return (
+            "🔄 **TRASLADO DE CARRERA**\n\n"
+            "Para solicitar un traslado, consulta los requisitos "
+            "y procedimientos vigentes con el área de atención "
+            "al estudiante de UTP."
+        )
 
     elif any(p in texto for p in ["pago", "pagos", "pensión", "pension"]):
-        return ("💳 **PAGOS Y PENSIONES**\n\n"
-                "Revisa tus obligaciones y fechas de vencimiento "
-                "en los canales oficiales de UTP. Verifica los conceptos "
-                "y las opciones de pago habilitadas.")
+        return (
+            "💳 **PAGOS Y PENSIONES**\n\n"
+            "Revisa tus obligaciones y fechas de vencimiento "
+            "en los canales oficiales de UTP. Verifica los conceptos "
+            "y las opciones de pago habilitadas."
+        )
 
     elif any(p in texto for p in ["contacto", "ayuda", "asesor"]):
-        return ("☎️ **ATENCIÓN AL ESTUDIANTE**\n\n"
-                "Para recibir orientación personalizada, utiliza "
-                "los canales oficiales de atención de UTP.")
+        return (
+            "☎️ **ATENCIÓN AL ESTUDIANTE**\n\n"
+            "Para recibir orientación personalizada, utiliza "
+            "los canales oficiales de atención de UTP."
+        )
 
     else:
-        return ("🤔 No encontré una respuesta específica para tu consulta. "
-                "Puedes intentar con palabras como matrícula, notas, "
-                "horarios, traslados o pagos.")
+        return (
+            "🤔 No encontré una respuesta específica para tu consulta. "
+            "Puedes intentar con palabras como matrícula, notas, "
+            "horarios, traslados o pagos."
+        )
 
-# DISEÑO VISUAL
+
+# ------------------------- ESTILO VISUAL -------------------------
 st.markdown("""
-<style>/* MEJORA DE LEGIBILIDAD EN PC Y CELULAR */
+<style>
+/* PALETA SAE 2.0: NEGRO GRAFITO + ROJO */
+:root {
+    --sae-bg: #090A0F;
+    --sae-panel: #12141D;
+    --sae-panel-2: #191C27;
+    --sae-red: #E31B36;
+    --sae-red-light: #FF5268;
+    --sae-text: #F7F7FA;
+    --sae-muted: #C3C6D0;
+}
+
+/* Fondo general */
 .stApp {
-    color: #172033 !important;
+    background:
+        radial-gradient(ellipse at 78% 4%, rgba(174, 15, 39, .16), transparent 34%),
+        radial-gradient(ellipse at 8% 88%, rgba(111, 13, 32, .12), transparent 32%),
+        linear-gradient(135deg, #08090E 0%, #10121A 52%, #090A10 100%);
+    color: var(--sae-text) !important;
 }
 
-.stApp p,
-.stApp label,
-.stApp span,
-.stApp li,
-.stMarkdown {
-    color: #172033;
+/* Texto general y encabezados */
+.stApp, .stApp p, .stApp span, .stApp label,
+.stApp li, .stApp div, .stApp small,
+[data-testid="stMarkdownContainer"] {
+    color: var(--sae-text);
+}
+h1, h2, h3, h4, [data-testid="stHeader"] {
+    color: #FFFFFF !important;
+}
+.stCaption, [data-testid="stCaptionContainer"] {
+    color: var(--sae-muted) !important;
 }
 
-.stButton > button {
-    background-color: #ffffff !important;
-    color: #172033 !important;
-    border: 2px solid #cbd5e1 !important;
-    font-weight: 700 !important;
+/* Área principal */
+[data-testid="stMain"] {
+    background: transparent;
+}
+.block-container {
+    padding-top: 2.2rem;
+    padding-bottom: 2.5rem;
+    max-width: 1450px;
 }
 
-.stButton > button p {
-    color: #172033 !important;
-    font-weight: 700 !important;
+/* Barra superior */
+[data-testid="stHeader"] {
+    background: rgba(8, 9, 14, .82);
 }
 
-.stTextInput input,
-.stChatInput textarea {
-    color: #172033 !important;
-    background-color: #ffffff !important;
+/* Menú lateral */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #10121A 0%, #090A10 100%);
+    border-right: 1px solid rgba(227, 27, 54, .35);
 }
-
-.stSidebar,
-.stSidebar p,
-.stSidebar span,
-.stSidebar label {
-    color: #ffffff !important;
+[data-testid="stSidebar"] * {
+    color: #F7F7FA !important;
 }
-
-@media (max-width: 768px) {
-    .stApp {
-        font-size: 17px !important;
-    }
-
-    .stApp p,
-    .stApp label,
-    .stMarkdown {
-        font-size: 16px !important;
-        line-height: 1.5 !important;
-    }
-
-    .stButton > button {
-        min-height: 48px !important;
-        font-size: 16px !important;
-    }
-}
-.stApp {
-    background: linear-gradient(135deg, #eef4ff, #ffffff);
-}
-.main-title {
-    background: linear-gradient(90deg, #B00020, #E31B36);
-    padding: 28px;
-    border-radius: 18px;
-    color: white;
-    text-align: center;
-}
-.main-title h1 {
-    color: white;
-    margin-bottom: 5px;
-}
-.info-card {
-    background: white;
-    padding: 18px;
+[data-testid="stSidebar"] [data-testid="stImage"] img {
     border-radius: 14px;
-    border: 1px solid #dce6f2;
+    filter: drop-shadow(0 0 10px rgba(227, 27, 54, .32));
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #C8CBD4 !important;
+}
+
+/* Radio del menú lateral */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px 0;
+    transition: all .22s ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(227,27,54,.16);
+    border-color: rgba(255,82,104,.75);
+    box-shadow: 0 0 15px rgba(227,27,54,.18);
+}
+
+/* Encabezado tecnológico */
+.sae-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    min-height: 205px;
+    padding: 28px 24px;
+    margin-bottom: 26px;
+    border: 1px solid rgba(255,82,104,.48);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(227,27,54,.22), transparent 48%),
+        linear-gradient(115deg, rgba(24,18,27,.98), rgba(12,14,21,.98));
+    box-shadow: 0 12px 38px rgba(0,0,0,.30),
+                0 0 24px rgba(227,27,54,.12),
+                inset 0 0 24px rgba(227,27,54,.045);
+}
+.sae-hero:before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    right: -85px;
+    top: -145px;
+    border: 1px solid rgba(255,82,104,.22);
+    box-shadow: 0 0 32px rgba(227,27,54,.12);
+}
+.sae-hero-copy {
     text-align: center;
+    position: relative;
+    z-index: 2;
+}
+.sae-hero-copy h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 850;
+    letter-spacing: .06em;
+    color: #FFFFFF !important;
+    text-shadow: 0 0 18px rgba(255,58,82,.40);
+}
+.sae-hero-copy p {
+    margin: 0;
+    color: #D9D9E0 !important;
+    font-size: 1.02rem;
 }
 
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] h1,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] h2,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] h3,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
-[data-testid="stMain"] label {
-    color: #17365D !important;
+/* Núcleo circular animado propio, no copia de otra interfaz */
+.sae-orbit {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 104px;
+    position: relative;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(227,27,54,.22), rgba(16,12,20,.2) 65%);
+    box-shadow: 0 0 24px rgba(227,27,54,.20), inset 0 0 20px rgba(255,82,104,.10);
+}
+.sae-orbit:before, .sae-orbit:after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+.sae-orbit:before {
+    border-top-color: #FF5268;
+    border-right-color: rgba(255,82,104,.72);
+    animation: sae-spin 3.4s linear infinite;
+    filter: drop-shadow(0 0 6px #E31B36);
+}
+.sae-orbit:after {
+    inset: 12px;
+    border-bottom-color: #B70F2B;
+    border-left-color: rgba(255,82,104,.58);
+    animation: sae-spin-reverse 4.8s linear infinite;
+}
+.sae-orbit-core {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    font-size: 25px;
+    background: radial-gradient(circle at 35% 30%, #FF7182, #B20E2A 70%);
+    box-shadow: 0 0 20px rgba(255,55,83,.65);
+    animation: sae-pulse 2.2s ease-in-out infinite;
+}
+@keyframes sae-spin { to { transform: rotate(360deg); } }
+@keyframes sae-spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes sae-pulse {
+    0%, 100% { transform: scale(.94); box-shadow: 0 0 14px rgba(255,55,83,.45); }
+    50% { transform: scale(1.06); box-shadow: 0 0 28px rgba(255,55,83,.78); }
 }
 
+/* Tarjetas */
+.info-card {
+    min-height: 170px;
+    padding: 22px 16px;
+    text-align: center;
+    border-radius: 17px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: linear-gradient(145deg, rgba(29,31,42,.96), rgba(17,19,27,.98));
+    box-shadow: 0 8px 22px rgba(0,0,0,.20);
+    transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.info-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,82,104,.88);
+    box-shadow: 0 10px 28px rgba(227,27,54,.18), 0 0 18px rgba(227,27,54,.20);
+}
+.info-card h2 {
+    font-size: 2.25rem;
+    margin: 0 0 9px 0;
+}
+.info-card b {
+    color: #FFFFFF !important;
+    font-size: 1.08rem;
+}
+.info-card p {
+    color: #C9CBD4 !important;
+    margin-top: 8px;
+}
 
-.main-title h1,
-.main-title p {
+/* Botones originales con iluminación al pasar el cursor */
+.stButton > button {
+    min-height: 46px;
+    width: 100%;
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #25202A, #171922) !important;
+    border: 1px solid rgba(255,82,104,.48) !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    transition: all .22s ease !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.stButton > button p, .stButton > button span {
     color: #FFFFFF !important;
 }
-/* TEXTO VISIBLE EN EL CAMPO DE CONSULTA */
-.stTextInput input,
-.stChatInput textarea {
+.stButton > button:hover {
     color: #FFFFFF !important;
-    background-color: #172B43 !important;
+    border-color: #FF5268 !important;
+    background: linear-gradient(135deg, #8D1028, #4A101F) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(255,52,81,.42), 0 0 28px rgba(227,27,54,.20);
+}
+.stButton > button:focus {
+    border-color: #FF7182 !important;
+    box-shadow: 0 0 0 2px rgba(255,82,104,.22) !important;
+}
+
+/* Campo de chat e inputs: texto blanco y fondo oscuro */
+.stTextInput input, .stChatInput textarea,
+[data-testid="stChatInput"] textarea {
+    color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
+    caret-color: #FF5268 !important;
+    background: #191C27 !important;
+    border: 1px solid rgba(255,82,104,.45) !important;
+    border-radius: 13px !important;
 }
-
-.stTextInput input::placeholder,
-.stChatInput textarea::placeholder {
-    color: #DCE6F1 !important;
+.stTextInput input::placeholder, .stChatInput textarea::placeholder,
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #BFC2CC !important;
+    -webkit-text-fill-color: #BFC2CC !important;
     opacity: 1 !important;
 }
-/* TEXTO BLANCO EN EL RECUADRO TU CONSULTA */
-[data-testid="stAlert"] {
-    background-color: #172B43 !important;
+.stTextInput input:focus, [data-testid="stChatInput"] textarea:focus {
+    border-color: #FF5268 !important;
+    box-shadow: 0 0 0 1px rgba(255,82,104,.30), 0 0 18px rgba(227,27,54,.18) !important;
 }
 
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+/* Mensajes, avisos y respuestas */
+[data-testid="stAlert"] {
+    background: #1A1D28 !important;
+    border: 1px solid rgba(255,82,104,.40) !important;
+    border-radius: 13px !important;
+}
+[data-testid="stAlert"] p, [data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
     color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+}
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: #E6E7EC !important;
+}
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(255,82,104,.28);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Separadores y detalles */
+hr {
+    border-color: rgba(255,82,104,.24) !important;
+}
+.stDivider {
+    border-color: rgba(255,82,104,.24) !important;
+}
+
+/* Pie visual */
+.sae-foot {
+    text-align: center;
+    color: #9FA2AE !important;
+    font-size: .82rem;
+    padding: 18px 8px 4px;
+}
+
+/* Adaptación para celular */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem .85rem 2rem .85rem;
+    }
+    .sae-hero {
+        min-height: auto;
+        padding: 23px 14px;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .sae-orbit {
+        width: 82px;
+        height: 82px;
+        flex-basis: 82px;
+    }
+    .sae-orbit-core {
+        width: 39px;
+        height: 39px;
+        font-size: 20px;
+    }
+    .sae-hero-copy h1 {
+        font-size: 1.8rem;
+    }
+    .sae-hero-copy p {
+        font-size: .92rem;
+    }
+    .info-card {
+        min-height: 135px;
+        padding: 16px 10px;
+    }
+    .info-card h2 {
+        font-size: 1.8rem;
+    }
+    .stButton > button {
+        min-height: 48px;
+        font-size: .92rem !important;
+    }
+    .stApp p, .stApp label, [data-testid="stMarkdownContainer"] {
+        font-size:  .96rem;
+        line-height: 1.55;
+    }
+}
+
+/* Respeta la preferencia del sistema por menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .sae-orbit:before, .sae-orbit:after, .sae-orbit-core {
+        animation: none !important;
+    }
+    .info-card, .stButton > button {
+        transition: none !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
 
-# MENÚ LATERAL
+
+def mostrar_encabezado():
+    st.markdown("""
+    <div class="sae-hero">
+        <div class="sae-orbit"><div class="sae-orbit-core">✦</div></div>
+        <div class="sae-hero-copy">
+            <h1>SAE 2.0</h1>
+            <p>Sistema de atención al estudiante</p>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ------------------------- MENÚ LATERAL -------------------------
 st.sidebar.image("SAE 2.0 (1).png", width=220)
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de información estudiantil")
@@ -221,33 +486,38 @@ seccion = st.sidebar.radio(
 st.sidebar.divider()
 st.sidebar.info("Prototipo académico demostrativo")
 
-# INICIO
-if seccion == "🏠 Inicio":
-    st.markdown("""
-    <div class="main-title">
-        <h1>🎓 SAE 2.0</h1>
-        <p>Sistema de atención al estudiante</p>
-    </div>
-    """, unsafe_allow_html=True)
 
-    st.write("")
+# ------------------------- INICIO -------------------------
+if seccion == "🏠 Inicio":
+    mostrar_encabezado()
     st.subheader("Bienvenido, estudiante 👋")
     st.write("¿Qué información necesitas consultar hoy?")
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        st.markdown('<div class="info-card"><h2>📚</h2><b>Matrícula</b><p>Orientación académica</p></div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="info-card"><h2>📚</h2><b>Matrícula</b><p>Orientación académica</p></div>',
+            unsafe_allow_html=True
+        )
     with c2:
-        st.markdown('<div class="info-card"><h2>📝</h2><b>Notas</b><p>Consulta de calificaciones</p></div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="info-card"><h2>📝</h2><b>Notas</b><p>Consulta de calificaciones</p></div>',
+            unsafe_allow_html=True
+        )
     with c3:
-        st.markdown('<div class="info-card"><h2>🕒</h2><b>Horarios</b><p>Información de clases</p></div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="info-card"><h2>🕒</h2><b>Horarios</b><p>Información de clases</p></div>',
+            unsafe_allow_html=True
+        )
 
     st.write("")
     st.success("Selecciona «Asistente virtual» en el menú para realizar una consulta.")
 
-# CHAT
+
+# ------------------------- ASISTENTE VIRTUAL -------------------------
 elif seccion == "💬 Asistente virtual":
-    st.title("💬 Asistente virtual")
+    mostrar_encabezado()
+    st.subheader("💬 Asistente virtual")
     st.write("Hola, soy SAE 2.0. Estoy aquí para orientarte con información estudiantil.")
 
     opciones = {
@@ -281,9 +551,11 @@ elif seccion == "💬 Asistente virtual":
         st.markdown("### 🤖 SAE 2.0 responde")
         st.markdown(st.session_state["ultima_respuesta"])
 
-# REGISTRO
+
+# ------------------------- REGISTRO -------------------------
 elif seccion == "📋 Registro de consultas":
-    st.title("📋 Registro de consultas")
+    mostrar_encabezado()
+    st.subheader("📋 Registro de consultas")
     datos = obtener_consultas()
     if datos:
         st.dataframe(
@@ -295,9 +567,10 @@ elif seccion == "📋 Registro de consultas":
     else:
         st.info("Todavía no se han registrado consultas.")
 
-# ACERCA DEL PROYECTO
+
+# ------------------------- ACERCA DEL PROYECTO -------------------------
 elif seccion == "ℹ️ Acerca del proyecto":
-    st.title("ℹ️ Acerca del proyecto")
+    mostrar_encabezado()
     st.subheader("Asistente virtual de información y atención al estudiante")
     st.write("""
     Este prototipo busca facilitar el acceso a información académica
@@ -308,8 +581,16 @@ elif seccion == "ℹ️ Acerca del proyecto":
     - Streamlit: interfaz web.
     - SQLite: almacenamiento de consultas.
     - Pandas: herramienta disponible para el análisis de datos.
-    
+
     **Alcance:** demostración académica con respuestas predefinidas.
     No está conectado a los sistemas internos ni a los datos reales de UTP.
     """)
-    st.warning("La información mostrada es referencial. Verifica los procedimientos en los canales oficiales de UTP.")
+    st.warning(
+        "La información mostrada es referencial. Verifica los procedimientos "
+        "en los canales oficiales de UTP."
+    )
+
+st.markdown(
+    '<div class="sae-foot">SAE 2.0 · Prototipo académico demostrativo</div>',
+    unsafe_allow_html=True
+)
