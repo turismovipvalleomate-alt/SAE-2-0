@@ -463,11 +463,101 @@ hr {
 """, unsafe_allow_html=True)
 
 
+
 def mostrar_encabezado():
-    st.markdown("""
-    <div class="sae-hero">
-        <div class="sae-orbit"><div class="sae-orbit-core">✦</div></div>
-        <div class="sae-hero-copy">
+    import base64
+
+    with open("SAE_logo_transparente.png", "rb") as archivo:
+        logo = base64.b64encode(archivo.read()).decode()
+
+    st.markdown(f"""
+    <style>
+    .sae-logo-animado {{
+        position: relative;
+        width: 190px;
+        height: 190px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }}
+
+    .sae-logo-animado::before {{
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(
+            transparent 0deg,
+            #ff1744 80deg,
+            #ff526f 140deg,
+            transparent 210deg,
+            #ff1744 300deg,
+            transparent 360deg
+        );
+        animation: sae-giro 4s linear infinite;
+        filter: blur(2px);
+    }}
+
+    .sae-logo-animado::after {{
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        background: #0b0b10;
+    }}
+
+    .sae-logo-animado img {{
+        position: relative;
+        z-index: 2;
+        width: 155px;
+        height: 155px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px rgba(255, 25, 65, 0.75));
+        animation: sae-brillo 3s ease-in-out infinite;
+    }}
+
+    @keyframes sae-giro {{
+        to {{ transform: rotate(360deg); }}
+    }}
+
+    @keyframes sae-brillo {{
+        0%, 100% {{ filter: drop-shadow(0 0 8px rgba(255, 25, 65, .55)); }}
+        50% {{ filter: drop-shadow(0 0 22px rgba(255, 25, 65, .95)); }}
+    }}
+
+    .sae-hero-nuevo {{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+        padding: 22px;
+        border: 1px solid rgba(255, 35, 75, .45);
+        border-radius: 22px;
+        background: linear-gradient(120deg, #100b10, #1b1019, #09090d);
+        box-shadow: 0 0 25px rgba(255, 20, 60, .12);
+    }}
+
+    .sae-hero-nuevo h1 {{
+        color: white;
+        font-size: 42px;
+        margin: 0;
+        text-shadow: 0 0 15px rgba(255, 35, 75, .45);
+    }}
+
+    .sae-hero-nuevo p {{
+        color: #d0c5cc;
+        font-size: 17px;
+        margin-top: 8px;
+    }}
+    </style>
+
+    <div class="sae-hero-nuevo">
+        <div class="sae-logo-animado">
+            <img src="data:image/png;base64,{logo}">
+        </div>
+        <div>
             <h1>SAE 2.0</h1>
             <p>Sistema de atención al estudiante</p>
         </div>
@@ -475,8 +565,9 @@ def mostrar_encabezado():
     """, unsafe_allow_html=True)
 
 
+
 # ------------------------- MENÚ LATERAL -------------------------
-st.sidebar.image("SAE 2.0 (1).png", width=220)
+st.sidebar.image("SAE_logo_transparente.png", width=220)
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de información estudiantil")
 seccion = st.sidebar.radio(
