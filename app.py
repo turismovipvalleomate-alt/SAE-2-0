@@ -559,7 +559,7 @@ def mostrar_encabezado():
         </div>
         <div>
             <h1>SAE 2.0</h1>
-            <p>Sistema de atención al estudiante</p>
+            <p>Sistema de Atención al Estudiante</p>
         </div>
     </div>
     """, unsafe_allow_html=True)
