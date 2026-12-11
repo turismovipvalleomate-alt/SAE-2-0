@@ -570,7 +570,7 @@ def mostrar_encabezado():
 st.sidebar.image("SAE_logo_transparente.png", width=220)
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de Información Estudiantil")
-seccion = st.sidebar.radio(
+section = st.sidebar.radio(
     "MENÚ PRINCIPAL",
     ["🏠 Inicio", "💬 Asistente Virtual", "📋 Registro de Consultas", "ℹ️ Acerca del Proyecto"]
 )
@@ -581,7 +581,7 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 # ------------------------- INICIO -------------------------
 if section == "🏠 Inicio":
     mostrar_encabezado()
-    st.subheader("Bienvenido, estudiante 👋")
+    st.subheader("Bienvenido, 👋")
     st.write("¿Qué información necesitas consultar hoy?")
 
     c1, c2, c3 = st.columns(3)
