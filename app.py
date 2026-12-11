@@ -195,6 +195,18 @@ st.markdown("""
     color: #DCE6F1 !important;
     opacity: 1 !important;
 }
+/* TEXTO BLANCO EN EL RECUADRO TU CONSULTA */
+[data-testid="stAlert"] {
+    background-color: #172B43 !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
