@@ -569,10 +569,16 @@ def mostrar_encabezado():
 # ------------------------- MENÚ LATERAL -------------------------
 st.sidebar.image("SAE_logo_transparente.png", width=220)
 st.sidebar.title("SAE 2.0")
-st.sidebar.caption("Sistema de Información Estudiantil")
+st.sidebar.caption("Sistema de información estudiantil")
+
+def ir_al_asistente(consulta):
+    st.session_state["menu_principal"] = "💬 Asistente virtual"
+    st.session_state["consulta_desde_inicio"] = consulta
+
 section = st.sidebar.radio(
     "MENÚ PRINCIPAL",
-    ["🏠 Inicio", "💬 Asistente Virtual", "📋 Registro de Consultas", "ℹ️ Acerca del Proyecto"]
+    ["🏠 Inicio", "💬 Asistente virtual", "📋 Registro de Consultas", "ℹ️ Acerca del Proyecto"],
+    key="menu_principal"
 )
 st.sidebar.divider()
 st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
@@ -581,24 +587,36 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 # ------------------------- INICIO -------------------------
 if section == "🏠 Inicio":
     mostrar_encabezado()
-    st.subheader("Bienvenido, 👋")
+    st.subheader("Bienvenido!👋")
     st.write("¿Qué información necesitas consultar hoy?")
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown(
-            '<div class="info-card"><h2>📚</h2><b>Matrícula</b><p>Orientación académica</p></div>',
-            unsafe_allow_html=True
-        )
-    with c2:
-        st.markdown(
-            '<div class="info-card"><h2>📝</h2><b>Notas</b><p>Consulta de calificaciones</p></div>',
-            unsafe_allow_html=True
-        )
-    with c3:
-        st.markdown(
-            '<div class="info-card"><h2>🕒</h2><b>Horarios</b><p>Información de clases</p></div>',
-            unsafe_allow_html=True
+   
+    if section == "🏠 Inicio":
+        mostrar_encabezado()
+        st.subheader("Bienvenido. 👋")
+
+        st.markdown("### ¿Qué información necesitas consultar hoy?")
+        st.write("Selecciona una opción para ingresar directamente al asistente virtual.")
+
+        opciones_inicio = [
+            ("📚 Matrícula", "¿Cómo puedo realizar mi matrícula?"),
+            ("📝 Notas", "¿Dónde puedo consultar mis notas?"),
+            ("🕒 Horarios", "¿Cómo puedo revisar mi horario?"),
+            ("🔄 Traslados", "¿Cómo puedo solicitar un traslado?"),
+            ("💳 Pagos", "¿Dónde consulto mis pagos?")
+        ]
+
+        columnas = st.columns(5)
+
+        for columna, (nombre, consulta) in zip(columnas, opciones_inicio):
+            with columna:
+                st.button(
+                    nombre,
+                    use_container_width=True,
+                    on_click=ir_al_asistente,
+                    args=(consulta,)
+                )
+
         )
 
     st.write("")
