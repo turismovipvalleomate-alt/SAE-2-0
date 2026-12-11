@@ -133,7 +133,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # MENÚ LATERAL
-st.sidebar.image("SAE 2.0.png", width=220)
+st.sidebar.image("SAE 2.0 (1).png", width=220)
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de información estudiantil")
 seccion = st.sidebar.radio(
