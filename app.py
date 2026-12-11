@@ -569,13 +569,13 @@ def mostrar_encabezado():
 # ------------------------- MENÚ LATERAL -------------------------
 st.sidebar.image("SAE_logo_transparente.png", width=220)
 st.sidebar.title("SAE 2.0")
-st.sidebar.caption("Sistema de información estudiantil")
+st.sidebar.caption("Sistema de Información Estudiantil")
 seccion = st.sidebar.radio(
     "MENÚ PRINCIPAL",
-    ["🏠 Inicio", "💬 Asistente virtual", "📋 Registro de consultas", "ℹ️ Acerca del proyecto"]
+    ["🏠 Inicio", "💬 Asistente Virtual", "📋 Registro de Consultas", "ℹ️ Acerca del Proyecto"]
 )
 st.sidebar.divider()
-st.sidebar.info("Prototipo académico demostrativo")
+st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 
 
 # ------------------------- INICIO -------------------------
