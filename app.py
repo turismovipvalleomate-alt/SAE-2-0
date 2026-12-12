@@ -377,7 +377,52 @@ def mostrar_encabezado():
         except Exception:
             st.markdown("<div class='sae-card'><h2>🎓 SAE 2.0</h2></div>", unsafe_allow_html=True)
     with col2:
+        
         st.markdown("""
+        <style>
+        .sae-hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .sae-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            border-radius: inherit;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 300deg,
+                #ff1744 325deg,
+                #ffffff 340deg,
+                #ff1744 350deg,
+                transparent 360deg
+            );
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: sae-luz 4s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .sae-hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes sae-luz {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
         <div class="sae-hero">
           <div class="sae-kicker">SISTEMA DE ATENCIÓN AL ESTUDIANTE</div>
           <h1 style="font-size:2.7rem;margin:.25rem 0;">SAE 2.0</h1>
