@@ -585,10 +585,9 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 
 
 # ------------------------- INICIO -------------------------
- 
-    if section == "🏠 Inicio":
-        mostrar_encabezado()
-        st.subheader("Bienvenido. 👋")
+ if section == "🏠 Inicio":
+    mostrar_encabezado()
+    st.subheader("Bienvenido. 👋")
 
         st.markdown("### ¿Qué información necesitas consultar hoy?")
         st.write("Selecciona una opción para ingresar directamente al asistente virtual.")
