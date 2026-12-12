@@ -278,7 +278,8 @@ def mostrar_encabezado():
         """, unsafe_allow_html=True)
 
 # ------------------------- MENÚ -------------------------
-st.sidebar.image("SAE_logo_transparente.png", width=205) if __import__("os").path.exists("SAE_logo_transparente.png") else st.sidebar.title("🎓 SAE 2.0")
+if __import__("os").path.exists("SAE_logo_transparente.png"):
+    st.sidebar.image("SAE_logo_transparente.png", width=205) else st.sidebar.title("🎓 SAE 2.0")
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de información estudiantil")
 
