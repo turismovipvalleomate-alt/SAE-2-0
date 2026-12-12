@@ -15,6 +15,113 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# ================= EFECTOS VISUALES SAE 2.0 =================
+st.markdown("""
+<style>
+@keyframes brilloLogo {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px #ff1744);
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 20px #ff1744)
+                drop-shadow(0 0 12px #168bff);
+        transform: scale(1.025);
+    }
+}
+
+@keyframes giroAnillo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes resplandor {
+    0%, 100% { box-shadow: 0 0 5px #ff174455; }
+    50% { box-shadow: 0 0 18px #ff1744aa, 0 0 28px #168bff55; }
+}
+
+@keyframes entrada {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fondo tecnológico */
+.stApp {
+    background:
+        radial-gradient(ellipse at 85% 5%, #40102055, transparent 40%),
+        radial-gradient(ellipse at 10% 80%, #10294b44, transparent 40%),
+        #080910;
+}
+
+/* Brillo animado en los logos */
+div[data-testid="stImage"] img {
+    animation: brilloLogo 4s ease-in-out infinite;
+    transition: all .3s ease;
+}
+
+/* Anillo giratorio alrededor del logo lateral */
+div[data-testid="stSidebar"] div[data-testid="stImage"] {
+    position: relative;
+    isolation: isolate;
+}
+
+div[data-testid="stSidebar"] div[data-testid="stImage"]::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 2px solid transparent;
+    border-top-color: #ff1744;
+    border-right-color: #168bff;
+    border-radius: 50%;
+    animation: giroAnillo 4s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Tarjetas con brillo */
+div[data-testid="stMetric"],
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border: 1px solid #a51d48;
+    border-radius: 15px;
+    transition: all .3s ease;
+}
+
+div[data-testid="stMetric"]:hover,
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px #ff174466;
+    border-color: #ff456d;
+}
+
+/* Botones tecnológicos */
+.stButton > button {
+    border: 1px solid #d52b58;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #191a27, #301020);
+    color: white;
+    transition: all .25s ease;
+}
+
+.stButton > button:hover {
+    border-color: #ff456d;
+    color: white;
+    box-shadow: 0 0 16px #ff174477;
+    transform: translateY(-2px);
+}
+
+/* Aparición suave del contenido */
+section.main > div {
+    animation: entrada .7s ease-out;
+}
+
+/* Panel lateral */
+section[data-testid="stSidebar"] {
+    border-right: 1px solid #a51d48;
+}
+</style>
+""", unsafe_allow_html=True)
+# ============================================================
+
 DB_NAME = "asistente_utp.db"
 
 # ------------------------- DATOS DEMOSTRATIVOS -------------------------
