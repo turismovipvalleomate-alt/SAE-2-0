@@ -457,10 +457,12 @@ def volver_inicio():
 
 st.markdown("""
 <style>
+
 .st-key-btn_inicio_flotante {
     position: fixed;
-    top: 75px;
-    left: 55px;
+    top: 125px;
+    right: 28px;
+    left: auto;
     z-index: 999999;
 }
 
