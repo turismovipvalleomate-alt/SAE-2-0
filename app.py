@@ -279,8 +279,10 @@ def mostrar_encabezado():
 
 # ------------------------- MENÚ -------------------------
 if __import__("os").path.exists("SAE_logo_transparente.png"):
-   st.sidebar.image("SAE_logo_transparente.png", width=205)
-else st.sidebar.title("🎓 SAE 2.0")
+  if os.path.exists("SAE_logo_transparente.png"):
+    st.sidebar.image("SAE_logo_transparente.png", width=205)
+else:
+    st.sidebar.title("🎓 SAE 2.0")
 st.sidebar.title("SAE 2.0")
 st.sidebar.caption("Sistema de información estudiantil")
 
