@@ -451,6 +451,33 @@ menu = [
     "ℹ️ Acerca del proyecto"
 ]
 seccion = st.sidebar.radio("MENÚ PRINCIPAL", menu, key="menu_sae")
+
+st.markdown("""
+<style>
+section[data-testid="stSidebar"] .stButton > button {
+    background: linear-gradient(90deg, #8b001b, #ed174c);
+    color: white;
+    border: 1px solid #ff5277;
+    border-radius: 12px;
+    font-weight: 800;
+    box-shadow: 0 0 10px #ed174c, 0 0 22px rgba(237,23,76,0.35);
+    transition: all 0.3s ease;
+}
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: linear-gradient(90deg, #ed174c, #ff315f);
+    box-shadow: 0 0 18px #ff315f, 0 0 32px #ed174c;
+    transform: scale(1.03);
+    color: white;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.sidebar.button(
+    "⌂  VOLVER AL MENÚ PRINCIPAL",
+    use_container_width=True,
+    on_click=lambda: st.session_state.update({"menu_sae": "🏠 Inicio"})
+)
+
 st.sidebar.divider()
 st.sidebar.info("Prototipo académico demostrativo · TIC'S")
 st.sidebar.caption("Los catálogos y horarios son datos simulados.")
