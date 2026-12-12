@@ -614,7 +614,7 @@ if section == "🏠 Inicio":
 
 
 # ------------------------- ASISTENTE VIRTUAL -------------------------
-elif section == "💬 Asistente Virtual":
+elif section == "💬 Asistente virtual":
     mostrar_encabezado()
     st.subheader("💬 Asistente virtual")
     st.write("Hola, soy SAE 2.0. Estoy aquí para orientarte con información estudiantil.")
