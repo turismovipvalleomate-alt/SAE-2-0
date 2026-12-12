@@ -389,33 +389,36 @@ def mostrar_encabezado():
         .sae-hero::before {
             content: "";
             position: absolute;
-            inset: 0;
-            padding: 2px;
-            border-radius: inherit;
-            background: conic-gradient(
-                from 0deg,
-                transparent 0deg 325deg,
-                rgba(255, 23, 68, 0.08) 333deg,
-                rgba(255, 23, 68, 0.35) 342deg,
-                #ff1744 350deg,
-                rgba(255, 23, 68, 0.75) 355deg,
-                transparent 360deg
+            width: 100px;
+            height: 3px;
+            border-radius: 50px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ff1744,
+                #ffffff,
+                #ff1744
             );
-            -webkit-mask:
-                linear-gradient(#fff 0 0) content-box,
-                linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            animation: sae-luz 8s linear infinite;
+            box-shadow:
+                0 0 8px #ff1744,
+                0 0 16px #ff1744,
+                0 0 25px rgba(255, 23, 68, 0.8);
+            offset-path: inset(1px round 18px);
+            offset-anchor: center;
+            offset-rotate: auto;
+            animation: sae-cometa 8s linear infinite;
             pointer-events: none;
             z-index: 2;
         }
 
-        .sae-hero > * {
-            position: relative;
-            z-index: 1;
+        @keyframes sae-cometa {
+            from {
+                offset-distance: 0%;
+            }
+            to {
+                offset-distance: 100%;
+            }
         }
-
         @keyframes sae-luz {
             to {
                 transform: rotate(360deg);
