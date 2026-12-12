@@ -423,6 +423,7 @@ def mostrar_encabezado():
         </style>
         """, unsafe_allow_html=True)
 
+        st.markdown("""
         <div class="sae-hero">
           <div class="sae-kicker">SISTEMA DE ATENCIÓN AL ESTUDIANTE</div>
           <h1 style="font-size:2.7rem;margin:.25rem 0;">SAE 2.0</h1>
