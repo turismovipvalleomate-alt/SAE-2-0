@@ -452,6 +452,44 @@ menu = [
 ]
 seccion = st.sidebar.radio("MENÚ PRINCIPAL", menu, key="menu_sae")
 
+def volver_inicio():
+    st.session_state["menu_sae"] = "🏠 Inicio"
+
+st.markdown("""
+<style>
+.st-key-btn_inicio_flotante {
+    position: fixed;
+    top: 75px;
+    left: 55px;
+    z-index: 999999;
+}
+
+.st-key-btn_inicio_flotante button {
+    background: linear-gradient(90deg, #8b001b, #ed174c);
+    color: white;
+    border: 1px solid #ff5277;
+    border-radius: 14px;
+    font-weight: 900;
+    box-shadow: 0 0 12px #ed174c, 0 0 25px #ed174c66;
+    transition: all 0.3s ease;
+}
+
+.st-key-btn_inicio_flotante button:hover {
+    background: linear-gradient(90deg, #ed174c, #ff315f);
+    box-shadow: 0 0 20px #ff315f, 0 0 35px #ed174c;
+    transform: scale(1.08);
+    color: white;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.button(
+    "🏠 INICIO",
+    key="btn_inicio_flotante",
+    on_click=volver_inicio
+)
+
+
 st.markdown("""
 <style>
 section[data-testid="stSidebar"] .stButton > button {
