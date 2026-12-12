@@ -585,12 +585,7 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 
 
 # ------------------------- INICIO -------------------------
-if section == "🏠 Inicio":
-    mostrar_encabezado()
-    st.subheader("Bienvenido!👋")
-    st.write("¿Qué información necesitas consultar hoy?")
-
-   
+ 
     if section == "🏠 Inicio":
         mostrar_encabezado()
         st.subheader("Bienvenido. 👋")
