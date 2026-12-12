@@ -394,10 +394,11 @@ def mostrar_encabezado():
             border-radius: inherit;
             background: conic-gradient(
                 from 0deg,
-                transparent 0deg 300deg,
-                #ff1744 325deg,
-                #ffffff 340deg,
+                transparent 0deg 325deg,
+                rgba(255, 23, 68, 0.08) 333deg,
+                rgba(255, 23, 68, 0.35) 342deg,
                 #ff1744 350deg,
+                rgba(255, 23, 68, 0.75) 355deg,
                 transparent 360deg
             );
             -webkit-mask:
@@ -405,7 +406,7 @@ def mostrar_encabezado():
                 linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: sae-luz 4s linear infinite;
+            animation: sae-luz 8s linear infinite;
             pointer-events: none;
             z-index: 2;
         }
