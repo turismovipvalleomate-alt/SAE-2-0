@@ -585,34 +585,32 @@ st.sidebar.info("Prototipo Académico Demostrativo - TIC´S")
 
 
 # ------------------------- INICIO -------------------------
+
 if section == "🏠 Inicio":
     mostrar_encabezado()
-    st.subheader("Bienvenido. 👋")
+    st.subheader("Bienvenido! 👋")
 
-        st.markdown("### ¿Qué información necesitas consultar hoy?")
-        st.write("Selecciona una opción para ingresar directamente al asistente virtual.")
+    st.markdown("### ¿Qué información necesitas consultar hoy?")
+    st.write("Selecciona una opción para ingresar directamente al asistente virtual.")
 
-        opciones_inicio = [
-            ("📚 Matrícula", "¿Cómo puedo realizar mi matrícula?"),
-            ("📝 Notas", "¿Dónde puedo consultar mis notas?"),
-            ("🕒 Horarios", "¿Cómo puedo revisar mi horario?"),
-            ("🔄 Traslados", "¿Cómo puedo solicitar un traslado?"),
-            ("💳 Pagos", "¿Dónde consulto mis pagos?")
-        ]
+    opciones_inicio = [
+        ("📚 Matrícula", "¿Cómo puedo realizar mi matrícula?"),
+        ("📝 Notas", "¿Dónde puedo consultar mis notas?"),
+        ("🕒 Horarios", "¿Cómo puedo revisar mi horario?"),
+        ("🔄 Traslados", "¿Cómo puedo solicitar un traslado?"),
+        ("💳 Pagos", "¿Dónde consulto mis pagos?")
+    ]
 
-        columnas = st.columns(5)
+    columnas = st.columns(5)
 
-        for columna, (nombre, consulta) in zip(columnas, opciones_inicio):
-            with columna:
-                st.button(
-                    nombre,
-                    use_container_width=True,
-                    on_click=ir_al_asistente,
-                    args=(consulta,)
-                )
-
-    st.write("")
-    st.success("Selecciona «Asistente virtual» en el menú para realizar una consulta.")
+    for columna, (nombre, consulta) in zip(columnas, opciones_inicio):
+        with columna:
+            st.button(
+                nombre,
+                use_container_width=True,
+                on_click=ir_al_asistente,
+                args=(consulta,)
+            )
 
 
 # ------------------------- ASISTENTE VIRTUAL -------------------------
