@@ -472,13 +472,15 @@ if seccion == "🏠 Inicio":
         ("🕒 Horarios", "🕒 Turnos y horarios"),
         ("💬 Hacer una consulta", "💬 Asistente virtual")
     ]
+   
     for col, (etiqueta, destino) in zip(accesos, accesos_data):
         with col:
-     st.button(
-    etiqueta,
-    use_container_width=True,
-    on_click=lambda d=destino: st.session_state.update({"menu_sae": d})
-)
+            st.button(
+                etiqueta,
+                use_container_width=True,
+                on_click=lambda d=destino: st.session_state.update({"menu_sae": d})
+            )
+            
     st.markdown("""
     <div class="sae-card">
       <h3>🚀 ¿Qué puedes hacer en SAE 2.0?</h3>
