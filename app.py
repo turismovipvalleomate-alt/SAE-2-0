@@ -474,9 +474,11 @@ if seccion == "🏠 Inicio":
     ]
     for col, (etiqueta, destino) in zip(accesos, accesos_data):
         with col:
-            if st.button(etiqueta, use_container_width=True):
-                st.session_state["menu_sae"] = destino
-                st.rerun()
+     st.button(
+    etiqueta,
+    use_container_width=True,
+    on_click=lambda d=destino: st.session_state.update({"menu_sae": d})
+)
     st.markdown("""
     <div class="sae-card">
       <h3>🚀 ¿Qué puedes hacer en SAE 2.0?</h3>
